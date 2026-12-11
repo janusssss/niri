@@ -750,6 +750,13 @@ impl State {
                     .create_virtual_output(&mut state.niri, 2736, 1824, 60)
                     .unwrap();
             }
+        } else if create_wayland_socket {
+            // TTY 后端：启动时也建一块串流虚拟屏，与物理显示器共存
+            if let Backend::Tty(tty) = &mut state.backend {
+                if let Err(err) = tty.create_virtual_output(&mut state.niri, 2736, 1824, 60) {
+                    warn!("failed to create virtual output: {err:?}");
+                }
+            }
         }
 
         // Load the xkb_file config option if set by the user.
